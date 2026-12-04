@@ -35,4 +35,20 @@ final class SocketClient {
       break
     }
   }
+  
+  func listen() async {
+    guard let task else { return }
+    
+    do {
+      while true {
+        let message = try await task.receive()
+        if case .string(let text) = message {
+          messages.append("<- \(text)")
+        }
+      }
+    }
+    catch {
+      messages.append("disconnected - \(error.localizedDescription)")
+    }
+  }
 }

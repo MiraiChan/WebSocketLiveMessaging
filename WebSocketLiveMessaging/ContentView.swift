@@ -26,15 +26,12 @@ struct ContentView: View {
             draft = "" }
         }
         .buttonStyle(.borderedProminent)
-        Button("Receive") {
-          Task { await client.receiveOnce() }
-        }
-        .buttonStyle(.bordered)
       }
     }
     .padding()
     .task {
       client.connect(to: url)
+      await client.listen()
     }
   }
 }
