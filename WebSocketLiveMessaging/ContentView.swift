@@ -11,7 +11,7 @@ struct ContentView: View {
   @State private var client = SocketClient()
   @State private var draft = ""
   
-  private let url = URL(string: "wss://echo.websocket.org")!
+  private let url = URL(string: "ws://localhost.8080")!
   var body: some View {
     VStack {
       List(client.messages, id: \.self) {
