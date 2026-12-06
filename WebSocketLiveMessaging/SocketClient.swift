@@ -14,6 +14,7 @@ final class SocketClient {
   var messages: [String] = []
   
   func connect(to url: URL) {
+    task?.cancel(with: .goingAway, reason: nil)
     task = URLSession.shared.webSocketTask(with: url)
     task?.resume()
   }

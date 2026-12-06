@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+  @Environment(\.scenePhase) private var scenePhase
   @State private var client = SocketClient()
   @State private var draft = ""
   
@@ -29,6 +30,14 @@ struct ContentView: View {
       }
     }
     .padding()
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active {
+        Task {
+          client.connect(to: url)
+          await client.listen()
+        }
+      }
+    }
     .task {
       client.connect(to: url)
       await client.listen()
@@ -39,4 +48,3 @@ struct ContentView: View {
 #Preview {
   ContentView()
 }
-
